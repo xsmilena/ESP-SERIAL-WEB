@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Serial do ESP8266</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Serial do ESP8266</h1>
+  <div id="log"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const log = document.getElementById('log');
+    const socket = io();
+
+    function esc(s){ return s.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])); }
+
+    socket.on('serial-data', (text) => {
+      const line = document.createElement('div');
+      line.className = 'line';
+      const ts = new Date().toLocaleTimeString();
+      line.innerHTML = `<span class="ts">[${ts}]</span> <span class="msg">${esc(text)}</span>`;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    });
+  </script>
+</body>
+</html>
